@@ -1,0 +1,391 @@
+/* src/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 2050px;       /* increased width */
+  max-width: 100%;     /* ensures it doesn’t overflow on smaller screens */     /* center horizontally */
+}
+
+
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  font-style: italic;
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Sign-out button */
+.sign-out-btn {
+  margin: 1rem 1.5rem;
+  padding: 0.75rem;
+  background-color: #ff4d4f; /* red */
+  color: #fff; /* white text */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.sign-out-btn:hover {
+  background-color: #e04344; /* slightly darker red on hover */
+}
+
+/* Header right dropdown */
+.header-right .dropdown {
+  padding: 0.5rem 2rem 0.5rem 0.5rem; /* space for arrow */
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #000; /* black text */
+  cursor: pointer;
+
+  /* Remove default arrow */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  /* Custom black arrow */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23000' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+.header-right .dropdown option {
+  color: #000; /* black text for options */
+  background-color: #fff;
+}
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+}
+
+.menu {
+  width: 250px;
+  background-color: #fff;
+  padding: 1.5rem 0;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem 1rem;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1rem;
+}
+
+.hamburger-menu {
+  width: 24px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-right: 0.75rem;
+}
+
+.hamburger-menu span {
+  height: 3px;
+  width: 100%;
+  background-color: #333;
+  border-radius: 2px;
+}
+
+.menu-items {
+  list-style: none;
+  flex: 1;
+}
+
+.menu-items li {
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-items li:hover {
+  background-color: #f5f5f5;
+}
+
+.menu-items li.active {
+  background-color: #e6f7ff;
+  border-left: 3px solid #1890ff;
+  font-weight: 500;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Section containers */
+.summary-container,
+.ntp-container,
+.technographics-container {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+/* Financial table container */
+.financial-section-container { /* New container for the entire Financial section */
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.empty-component {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  color: #999;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.filter-group select {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.5rem; /* extra right padding for arrow */
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #333;
+  cursor: pointer;
+
+  /* Remove default arrow */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  /* Custom arrow (dark gray) */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23333' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+.filter-group select option {
+  color: #333;
+  background-color: #fff;
+}
+
+/* Tables */
+/* This table-container is for the specific table within the financial-table-wrapper */
+.table-container { 
+  max-width: 100%; /* Ensures it respects parent's width */
+  overflow: auto; /* Handles both horizontal and vertical scrolling */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on mobile */
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.05); /* optional inner shadow */
+  height: 100%; /* Constant height */
+  width: 1700px; /* Constant width */
+  border: 1px solid #eee; /* Just to visualize the container */
+  border-radius: 8px;
+}
+
+.table-container table {
+  min-width: 1700px; /* Set a minimum width for the table to enable horizontal scroll */
+  width: auto; /* Allow the table to grow beyond container if content demands */
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f5f5f5;
+  font-weight: 500;
+  position: sticky; /* Make headers sticky for vertical scroll */
+  top: 0;
+  z-index: 1; /* Ensure headers are above scrolling content */
+}
+
+/* Specific styling for the nested header rows in Financial table */
+.table-container table thead tr:first-child th {
+  background-color: #e9e9e9;
+  text-align: center;
+  font-weight: 500;
+  border-bottom: 1px solid #ccc;
+  top: 0; /* Make the first header row sticky at the very top */
+}
+
+.table-container table thead tr:nth-child(2) th {
+  background-color: #f5f5f5;
+  top: 47px; /* Adjust based on the height of the first header row */
+  border-bottom: 1px solid #eee;
+}
+
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+.action-items {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between search bar and button */
+}
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.15); /* semi-transparent background */
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  font-size: 14px;
+  outline: none;
+  color: #000; /* text color */
+}
+
+.search-icon {
+  margin-left: 5px;
+  color: #555;
+  font-size: 16px;
+}
+
+
+.download-csv-btn {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.download-csv-btn:hover {
+  background-color: #45a049;
+}
+
+.actions-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between search bar and button */
+}
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.15); /* semi-transparent background */
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  font-size: 14px;
+  outline: none;
+  color: #000; /* text color */
+}
+
+.search-icon {
+  margin-left: 5px;
+  color: #555;
+  font-size: 16px;
+}
+
+.download-csv-button {
+  background-color: #28a745; /* Green color for download */
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.download-csv-button:hover {
+  background-color: #218838;
+}
