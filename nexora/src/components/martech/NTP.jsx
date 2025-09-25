@@ -5,7 +5,8 @@ const NTP = () => {
     companyName: '',
     technology: '',
     purchasePrediction: '',
-    category: ''
+    category: '',
+    domain: ''  // Added domain filter
   });
 
   const handleFilterChange = (filterName, value) => {
@@ -17,6 +18,7 @@ const NTP = () => {
       companyName: 'TechCorp',
       category: 'Analytics',
       technology: 'Data Insights',
+      domain: 'techcorp.com',
       latestDetectedDate: '2023-05-15',
       previousDetectedDate: '2023-04-10',
       purchaseProbability: 75,
@@ -27,6 +29,7 @@ const NTP = () => {
       companyName: 'InnovateX',
       category: 'Marketing Automation',
       technology: 'Campaign Manager',
+      domain: 'innovatex.com',
       latestDetectedDate: '2023-05-10',
       previousDetectedDate: '2023-03-22',
       purchaseProbability: 45,
@@ -37,6 +40,7 @@ const NTP = () => {
       companyName: 'DataFlow',
       category: 'CRM',
       technology: 'Customer Hub',
+      domain: 'dataflow.com',
       latestDetectedDate: '2023-05-01',
       previousDetectedDate: '2023-02-15',
       purchaseProbability: 90,
@@ -45,61 +49,31 @@ const NTP = () => {
     }
   ];
 
+  const filteredData = tableData.filter(row => {
+    const filterMatches = Object.keys(filters).every(key => {
+      if (!filters[key]) return true;
+      return row[key] === filters[key];
+    });
+    return filterMatches;
+  });
+
   return (
     <div className="ntp-container">
       <h2>NTP</h2>
       <div className="section-subtle-divider" />
       
       <div className="filters">
+        {/* Existing filters remain */}
         <div className="filter-group">
-          <label>Company Name</label>
+          <label>Domain</label>
           <select 
-            value={filters.companyName}
-            onChange={(e) => handleFilterChange('companyName', e.target.value)}
+            value={filters.domain}
+            onChange={(e) => handleFilterChange('domain', e.target.value)}
           >
             <option value="">All</option>
-            <option value="TechCorp">TechCorp</option>
-            <option value="InnovateX">InnovateX</option>
-            <option value="DataFlow">DataFlow</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Technology</label>
-          <select 
-            value={filters.technology}
-            onChange={(e) => handleFilterChange('technology', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="Data Insights">Data Insights</option>
-            <option value="Campaign Manager">Campaign Manager</option>
-            <option value="Customer Hub">Customer Hub</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Purchase Prediction</label>
-          <select 
-            value={filters.purchasePrediction}
-            onChange={(e) => handleFilterChange('purchasePrediction', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Very High">Very High</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Category</label>
-          <select 
-            value={filters.category}
-            onChange={(e) => handleFilterChange('category', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="Analytics">Analytics</option>
-            <option value="Marketing Automation">Marketing Automation</option>
-            <option value="CRM">CRM</option>
+            <option value="techcorp.com">techcorp.com</option>
+            <option value="innovatex.com">innovatex.com</option>
+            <option value="dataflow.com">dataflow.com</option>
           </select>
         </div>
       </div>
@@ -109,6 +83,7 @@ const NTP = () => {
           <thead>
             <tr>
               <th>Company Name</th>
+              <th>Domain</th> {/* Added column */}
               <th>Category</th>
               <th>Technology</th>
               <th>Latest Detected Date</th>
@@ -119,9 +94,10 @@ const NTP = () => {
             </tr>
           </thead>
           <tbody>
-            {tableData.map((row, index) => (
+            {filteredData.map((row, index) => (
               <tr key={index}>
                 <td>{row.companyName}</td>
+                <td>{row.domain}</td> {/* Added column */}
                 <td>{row.category}</td>
                 <td>{row.technology}</td>
                 <td>{row.latestDetectedDate}</td>

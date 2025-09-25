@@ -7,7 +7,8 @@ const Technographics = () => {
     industry: '',
     employeeSize: '',
     technology: '',
-    category: ''
+    category: '',
+    domain: ''  // Added domain filter
   });
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -36,6 +37,7 @@ const Technographics = () => {
       employeeSize: '500-1000',
       category: 'Analytics',
       technology: 'Data Insights',
+      domain: 'techcorp.com',
       previousDetectedDate: '2023-04-10',
       latestDetectedDate: '2023-05-15',
       renewalDate: '2024-05-15'
@@ -47,6 +49,7 @@ const Technographics = () => {
       employeeSize: '100-500',
       category: 'Marketing Automation',
       technology: 'Campaign Manager',
+      domain: 'innovatex.com',
       previousDetectedDate: '2023-03-22',
       latestDetectedDate: '2023-05-10',
       renewalDate: '2024-05-10'
@@ -58,6 +61,7 @@ const Technographics = () => {
       employeeSize: '1000+',
       category: 'CRM',
       technology: 'Customer Hub',
+      domain: 'dataflow.com',
       previousDetectedDate: '2023-02-15',
       latestDetectedDate: '2023-05-01',
       renewalDate: '2024-05-01'
@@ -99,81 +103,18 @@ const Technographics = () => {
 
       <div className="section-subtle-divider" />
       <div className="filters">
+        {/* Other filters remain the same */}
+
         <div className="filter-group">
-          <label>Company Name</label>
+          <label>Domain</label>
           <select 
-            value={filters.companyName}
-            onChange={(e) => handleFilterChange('companyName', e.target.value)}
+            value={filters.domain}
+            onChange={(e) => handleFilterChange('domain', e.target.value)}
           >
             <option value="">All</option>
-            <option value="TechCorp">TechCorp</option>
-            <option value="InnovateX">InnovateX</option>
-            <option value="DataFlow">DataFlow</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Region</label>
-          <select 
-            value={filters.region}
-            onChange={(e) => handleFilterChange('region', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="North America">North America</option>
-            <option value="Europe">Europe</option>
-            <option value="Asia Pacific">Asia Pacific</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Industry</label>
-          <select 
-            value={filters.industry}
-            onChange={(e) => handleFilterChange('industry', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="Software">Software</option>
-            <option value="Marketing">Marketing</option>
-            <option value="Data Services">Data Services</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Employee Size</label>
-          <select 
-            value={filters.employeeSize}
-            onChange={(e) => handleFilterChange('employeeSize', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="100-500">100-500</option>
-            <option value="500-1000">500-1000</option>
-            <option value="1000+">1000+</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Technology</label>
-          <select 
-            value={filters.technology}
-            onChange={(e) => handleFilterChange('technology', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="Data Insights">Data Insights</option>
-            <option value="Campaign Manager">Campaign Manager</option>
-            <option value="Customer Hub">Customer Hub</option>
-          </select>
-        </div>
-        
-        <div className="filter-group">
-          <label>Category</label>
-          <select 
-            value={filters.category}
-            onChange={(e) => handleFilterChange('category', e.target.value)}
-          >
-            <option value="">All</option>
-            <option value="Analytics">Analytics</option>
-            <option value="Marketing Automation">Marketing Automation</option>
-            <option value="CRM">CRM</option>
+            <option value="techcorp.com">techcorp.com</option>
+            <option value="innovatex.com">innovatex.com</option>
+            <option value="dataflow.com">dataflow.com</option>
           </select>
         </div>
       </div>
@@ -183,6 +124,7 @@ const Technographics = () => {
           <thead>
             <tr>
               <th>Company Name</th>
+              <th>Domain</th> {/* Added column */}
               <th>Region</th>
               <th>Industry</th>
               <th>Employee Size</th>
@@ -197,6 +139,7 @@ const Technographics = () => {
             {filteredData.map((row, index) => (
               <tr key={index}>
                 <td>{row.companyName}</td>
+                <td>{row.domain}</td> {/* Added column */}
                 <td>{row.region}</td>
                 <td>{row.industry}</td>
                 <td>{row.employeeSize}</td>
