@@ -9,14 +9,17 @@
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background-color: #f8f9fa;
-  color: #333;
+  background-color: #f5f7fb; /* softer light background */
+  color: #1f2937; /* slate-800 */
 }
 
 .dashboard {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* If you want the *entire dashboard* content to be centered and have a max width */
+  /* max-width: 1521px; */
+  /* margin: 0 auto; */
 }
 
 .header {
@@ -26,11 +29,10 @@ body {
   padding: 1rem 2rem;
   background-color: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 2030px;       /* increased width */
-  max-width: 100%;     /* ensures it doesn’t overflow on smaller screens */     /* center horizontally */
+  width: 1521px; 
+  max-width: 100%;     /* ensures it doesn’t overflow on smaller screens */
+  /* margin: 0 auto; -- If you want the header itself to be centered within a larger body */
 }
-
-
 
 .header-left {
   display: flex;
@@ -98,7 +100,11 @@ body {
 .dashboard-content {
   display: flex;
   flex: 1;
+  width: 100%;
+  max-width: 1640px;      /* overall app content width */
+  margin: 0 auto;         /* centers the content horizontally */
 }
+
 
 .menu {
   width: 250px;
@@ -158,33 +164,33 @@ body {
   flex: 1;
   padding: 2rem;
   overflow-y: auto;
+  max-width: 100%;
 }
 
 /* Section containers */
 .summary-container,
 .ntp-container,
-.technographics-container {
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.technographics-container,
+.financial-section-container {
+  background: linear-gradient(180deg, #ffffff, #fafbff);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-shadow: 0 6px 20px rgba(27, 39, 94, 0.08);
   margin-bottom: 2rem;
+  width: 100%;
 }
 
-/* Financial table container */
-.financial-section-container { /* New container for the entire Financial section */
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-bottom: 2rem;
-}
 
 h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid #eee;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #0f172a; /* slate-900 */
+}
+
+.section-subtle-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+  margin: 0.75rem 0 1.25rem;
 }
 
 .empty-component {
@@ -202,7 +208,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .filter-group {
@@ -246,20 +252,18 @@ h2 {
 
 /* Tables */
 /* This table-container is for the specific table within the financial-table-wrapper */
-.table-container { 
-  max-width: 100%; /* Ensures it respects parent's width */
-  overflow: auto; /* Handles both horizontal and vertical scrolling */
-  -webkit-overflow-scrolling: touch; /* smooth scroll on mobile */
-  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.05); /* optional inner shadow */
-  height: 100%; /* Constant height */
-  width: 1700px; /* Constant width */
-  border: 1px solid #eee; /* Just to visualize the container */
-  border-radius: 8px;
+.table-container {
+  width: 100%;
+  overflow: auto; /* both axis */
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #fff;
 }
 
 .table-container table {
-  min-width: 1700px; /* Set a minimum width for the table to enable horizontal scroll */
-  width: auto; /* Allow the table to grow beyond container if content demands */
+  min-width: 1100px; /* ensures wide layout; can scroll horizontally */
+  width: 100%;
   border-collapse: collapse;
 }
 
@@ -270,31 +274,31 @@ th, td {
 }
 
 th {
-  background-color: #f5f5f5;
-  font-weight: 500;
-  position: sticky; /* Make headers sticky for vertical scroll */
+  background-color: #f3f4f6; /* gray-100 */
+  font-weight: 600;
+  position: sticky;
   top: 0;
-  z-index: 1; /* Ensure headers are above scrolling content */
+  z-index: 1;
 }
 
 /* Specific styling for the nested header rows in Financial table */
 .table-container table thead tr:first-child th {
-  background-color: #e9e9e9;
+  background-color: #eef2ff; /* indigo-50 */
   text-align: center;
-  font-weight: 500;
-  border-bottom: 1px solid #ccc;
-  top: 0; /* Make the first header row sticky at the very top */
+  font-weight: 600;
+  border-bottom: 1px solid #dbeafe;
+  top: 0;
 }
 
 .table-container table thead tr:nth-child(2) th {
-  background-color: #f5f5f5;
-  top: 47px; /* Adjust based on the height of the first header row */
-  border-bottom: 1px solid #eee;
+  background-color: #f3f4f6;
+  top: 48px; /* align below first header row */
+  border-bottom: 1px solid #e5e7eb;
 }
 
 
 tr:hover {
-  background-color: #f9f9f9;
+  background-color: #fafafa;
 }
 
 .action-items {

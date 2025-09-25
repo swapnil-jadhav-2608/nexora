@@ -48,6 +48,7 @@ const NTP = () => {
   return (
     <div className="ntp-container">
       <h2>NTP</h2>
+      <div className="section-subtle-divider" />
       
       <div className="filters">
         <div className="filter-group">

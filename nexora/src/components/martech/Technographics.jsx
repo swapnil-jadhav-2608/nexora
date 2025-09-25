@@ -37,7 +37,8 @@ const Technographics = () => {
       category: 'Analytics',
       technology: 'Data Insights',
       previousDetectedDate: '2023-04-10',
-      latestDetectedDate: '2023-05-15'
+      latestDetectedDate: '2023-05-15',
+      renewalDate: '2024-05-15'
     },
     {
       companyName: 'InnovateX',
@@ -47,7 +48,8 @@ const Technographics = () => {
       category: 'Marketing Automation',
       technology: 'Campaign Manager',
       previousDetectedDate: '2023-03-22',
-      latestDetectedDate: '2023-05-10'
+      latestDetectedDate: '2023-05-10',
+      renewalDate: '2024-05-10'
     },
     {
       companyName: 'DataFlow',
@@ -57,7 +59,8 @@ const Technographics = () => {
       category: 'CRM',
       technology: 'Customer Hub',
       previousDetectedDate: '2023-02-15',
-      latestDetectedDate: '2023-05-01'
+      latestDetectedDate: '2023-05-01',
+      renewalDate: '2024-05-01'
     }
   ];
 
@@ -94,6 +97,7 @@ const Technographics = () => {
         </div>
       </div>
 
+      <div className="section-subtle-divider" />
       <div className="filters">
         <div className="filter-group">
           <label>Company Name</label>
@@ -186,6 +190,7 @@ const Technographics = () => {
               <th>Technology</th>
               <th>Previous Detected Date</th>
               <th>Latest Detected Date</th>
+              <th>Renewal Date</th>
             </tr>
           </thead>
           <tbody>
@@ -199,6 +204,7 @@ const Technographics = () => {
                 <td>{row.technology}</td>
                 <td>{row.previousDetectedDate}</td>
                 <td>{row.latestDetectedDate}</td>
+                <td>{row.renewalDate}</td>
               </tr>
             ))}
           </tbody>

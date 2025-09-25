@@ -222,6 +222,7 @@ const Financial = () => {
         </div>
       </div>
       
+      <div className="section-subtle-divider" />
       <div className="filters">
         {/* same filters */}
       </div>
