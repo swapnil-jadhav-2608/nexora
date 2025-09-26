@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const NTP = () => {
+  const [tableData, setTableData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
     companyName: '',
     technology: '',
@@ -12,48 +15,49 @@ const NTP = () => {
     setFilters(prev => ({ ...prev, [filterName]: value }));
   };
 
-  const tableData = [
-    {
-      companyName: 'TechCorp',
-      category: 'Analytics',
-      technology: 'Data Insights',
-      domain: 'techcorp.com',
-      latestDetectedDate: '2023-05-15',
-      previousDetectedDate: '2023-04-10',
-      purchaseProbability: 75,
-      purchasePrediction: 'High',
-      ntpAnalysis: 'Strong interest in upgrading'
-    },
-    {
-      companyName: 'InnovateX',
-      category: 'Marketing Automation',
-      technology: 'Campaign Manager',
-      domain: 'innovatex.com',
-      latestDetectedDate: '2023-05-10',
-      previousDetectedDate: '2023-03-22',
-      purchaseProbability: 45,
-      purchasePrediction: 'Medium',
-      ntpAnalysis: 'Evaluating options'
-    },
-    {
-      companyName: 'DataFlow',
-      category: 'CRM',
-      technology: 'Customer Hub',
-      domain: 'dataflow.com',
-      latestDetectedDate: '2023-05-01',
-      previousDetectedDate: '2023-02-15',
-      purchaseProbability: 90,
-      purchasePrediction: 'Very High',
-      ntpAnalysis: 'Ready to purchase'
-    }
-  ];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('http://localhost:5000/api/ntp');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setTableData(data);
+      } catch (e) {
+        setError(e.message);
+        console.error("Failed to fetch NTP data:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const getUniqueOptions = (key) => {
+    if (!tableData) return [];
+    const allValues = tableData.map(item => item[key]);
+    return [...new Set(allValues)].sort();
+  };
 
   const filteredData = tableData.filter(row => {
     return Object.keys(filters).every(key => {
       if (!filters[key]) return true;
-      return row[key] === filters[key];
+      // The data from MongoDB might have different casing or field names
+      const rowKey = key === 'companyName' ? 'companyName' : key;
+      return String(row[rowKey]) === filters[key];
     });
   });
+
+  if (loading) {
+    return <div>Loading NTP data...</div>;
+  }
+
+  if (error) {
+    return <div>Error fetching data: {error}</div>;
+  }
 
   return (
     <div className="ntp-container">
@@ -68,9 +72,9 @@ const NTP = () => {
             onChange={(e) => handleFilterChange('companyName', e.target.value)}
           >
             <option value="">All</option>
-            <option value="TechCorp">TechCorp</option>
-            <option value="InnovateX">InnovateX</option>
-            <option value="DataFlow">DataFlow</option>
+            {getUniqueOptions('companyName').map(name => (
+              <option key={name} value={name}>{name}</option>
+            ))}
           </select>
         </div>
         
@@ -81,9 +85,9 @@ const NTP = () => {
             onChange={(e) => handleFilterChange('technology', e.target.value)}
           >
             <option value="">All</option>
-            <option value="Data Insights">Data Insights</option>
-            <option value="Campaign Manager">Campaign Manager</option>
-            <option value="Customer Hub">Customer Hub</option>
+            {getUniqueOptions('technology').map(tech => (
+              <option key={tech} value={tech}>{tech}</option>
+            ))}
           </select>
         </div>
         
@@ -94,9 +98,9 @@ const NTP = () => {
             onChange={(e) => handleFilterChange('purchasePrediction', e.target.value)}
           >
             <option value="">All</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Very High">Very High</option>
+            {getUniqueOptions('purchasePrediction').map(prediction => (
+              <option key={prediction} value={prediction}>{prediction}</option>
+            ))}
           </select>
         </div>
         
@@ -107,9 +111,9 @@ const NTP = () => {
             onChange={(e) => handleFilterChange('category', e.target.value)}
           >
             <option value="">All</option>
-            <option value="Analytics">Analytics</option>
-            <option value="Marketing Automation">Marketing Automation</option>
-            <option value="CRM">CRM</option>
+            {getUniqueOptions('category').map(cat => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
           </select>
         </div>
       </div>

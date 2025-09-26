@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const Technographics = () => {
+  const [tableData, setTableData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
     companyName: '',
     region: '',
-    industry: '',
-    employeeSize: '',
     technology: '',
-    category: '',
-    domain: ''  // Added domain filter
+    category: ''
   });
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -29,49 +29,37 @@ const Technographics = () => {
     document.body.removeChild(link);
   };
 
-  const tableData = [
-    {
-      companyName: 'TechCorp',
-      region: 'North America',
-      industry: 'Software',
-      employeeSize: '500-1000',
-      category: 'Analytics',
-      technology: 'Data Insights',
-      domain: 'techcorp.com',
-      previousDetectedDate: '2023-04-10',
-      latestDetectedDate: '2023-05-15',
-      renewalDate: '2024-05-15'
-    },
-    {
-      companyName: 'InnovateX',
-      region: 'Europe',
-      industry: 'Marketing',
-      employeeSize: '100-500',
-      category: 'Marketing Automation',
-      technology: 'Campaign Manager',
-      domain: 'innovatex.com',
-      previousDetectedDate: '2023-03-22',
-      latestDetectedDate: '2023-05-10',
-      renewalDate: '2024-05-10'
-    },
-    {
-      companyName: 'DataFlow',
-      region: 'Asia Pacific',
-      industry: 'Data Services',
-      employeeSize: '1000+',
-      category: 'CRM',
-      technology: 'Customer Hub',
-      domain: 'dataflow.com',
-      previousDetectedDate: '2023-02-15',
-      latestDetectedDate: '2023-05-01',
-      renewalDate: '2024-05-01'
-    }
-  ];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('http://localhost:5000/api/technographics');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setTableData(data);
+      } catch (e) {
+        setError(e.message);
+        console.error("Failed to fetch Technographics data:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const getUniqueOptions = (key) => {
+    if (!tableData) return [];
+    const allValues = tableData.map(item => item[key]);
+    return [...new Set(allValues)].sort();
+  };
 
   const filteredData = tableData.filter(row => {
     const filterMatches = Object.keys(filters).every(key => {
       if (!filters[key]) return true;
-      return row[key] === filters[key];
+      return String(row[key]) === filters[key];
     });
 
     const searchMatches = Object.values(row).some(value =>
@@ -80,6 +68,14 @@ const Technographics = () => {
 
     return filterMatches && searchMatches;
   });
+
+  if (loading) {
+    return <div>Loading Technographics data...</div>;
+  }
+
+  if (error) {
+    return <div>Error fetching data: {error}</div>;
+  }
 
   return (
     <div className="technographics-container">
@@ -103,18 +99,55 @@ const Technographics = () => {
 
       <div className="section-subtle-divider" />
       <div className="filters">
-        {/* Other filters remain the same */}
-
         <div className="filter-group">
-          <label>Domain</label>
+          <label>Company Name</label>
           <select 
-            value={filters.domain}
-            onChange={(e) => handleFilterChange('domain', e.target.value)}
+            value={filters.companyName}
+            onChange={(e) => handleFilterChange('companyName', e.target.value)}
           >
             <option value="">All</option>
-            <option value="techcorp.com">techcorp.com</option>
-            <option value="innovatex.com">innovatex.com</option>
-            <option value="dataflow.com">dataflow.com</option>
+            {getUniqueOptions('companyName').map(name => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </div>
+        
+        <div className="filter-group">
+          <label>Region</label>
+          <select 
+            value={filters.region}
+            onChange={(e) => handleFilterChange('region', e.target.value)}
+          >
+            <option value="">All</option>
+            {getUniqueOptions('region').map(region => (
+              <option key={region} value={region}>{region}</option>
+            ))}
+          </select>
+        </div>
+        
+        <div className="filter-group">
+          <label>Technology</label>
+          <select 
+            value={filters.technology}
+            onChange={(e) => handleFilterChange('technology', e.target.value)}
+          >
+            <option value="">All</option>
+            {getUniqueOptions('technology').map(tech => (
+              <option key={tech} value={tech}>{tech}</option>
+            ))}
+          </select>
+        </div>
+        
+        <div className="filter-group">
+          <label>Category</label>
+          <select 
+            value={filters.category}
+            onChange={(e) => handleFilterChange('category', e.target.value)}
+          >
+            <option value="">All</option>
+            {getUniqueOptions('category').map(cat => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
           </select>
         </div>
       </div>
@@ -124,10 +157,8 @@ const Technographics = () => {
           <thead>
             <tr>
               <th>Company Name</th>
-              <th>Domain</th> {/* Added column */}
+              <th>Domain</th>
               <th>Region</th>
-              <th>Industry</th>
-              <th>Employee Size</th>
               <th>Category</th>
               <th>Technology</th>
               <th>Previous Detected Date</th>
@@ -139,10 +170,8 @@ const Technographics = () => {
             {filteredData.map((row, index) => (
               <tr key={index}>
                 <td>{row.companyName}</td>
-                <td>{row.domain}</td> {/* Added column */}
+                <td>{row.domain}</td>
                 <td>{row.region}</td>
-                <td>{row.industry}</td>
-                <td>{row.employeeSize}</td>
                 <td>{row.category}</td>
                 <td>{row.technology}</td>
                 <td>{row.previousDetectedDate}</td>

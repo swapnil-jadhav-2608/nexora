@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const Financial = () => {
   const [filters, setFilters] = useState({
@@ -7,6 +7,9 @@ const Financial = () => {
     mutualFundHolders: '',
     growth: ''
   });
+  const [tableData, setTableData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleFilterChange = (filterName, value) => {
@@ -19,7 +22,7 @@ const Financial = () => {
 
   const handleDownloadCSV = () => {
     const headers = [
-      'ID', 'NAICS', 'Unique ID', 'Company Name', 'Domain', 'Industry', 'Sector',
+      'Company Name', 'Domain', 'Industry', 'Sector',
       'Full Time employees', 'Investor Website', 'Exchange', 'Address', 'City',
       'State', 'Country', 'Contact', 'Date & Time', 'Current Price', 'Market Cap',
       'Total Revenue', 'Revenue Growth', 'Profit Growth', 'Dividend Rate',
@@ -30,9 +33,7 @@ const Financial = () => {
     const csvContent = [
       headers.join(','),
       ...tableData.map(row => Object.values({
-        id: row.id,
-        naics: row.naics,
-        uniqueId: row.uniqueId,
+
         companyName: row.companyName,
         domain: row.domain,
         industry: row.industry,
@@ -72,120 +73,45 @@ const Financial = () => {
     }
   };
 
-  const tableData = [
-  {
-    id: 'FC001',
-    naics: '522110',
-    uniqueId: 'FIN-789456',
-    companyName: 'FinanceCorp',
-    domain: 'financecorp.com',
-    industry: 'Banking',
-    sector: 'Financial Services',
-    fullTimeEmployees: 8500,
-    investorWebsite: 'invest.financecorp.com',
-    exchange: 'NYSE',
-    address: '123 Wall Street',
-    city: 'New York',
-    state: 'NY',
-    country: 'USA',
-    contact: 'investor@financecorp.com',
-    dateTime: '2023-05-15 14:30',
-    currentPrice: 125.75,
-    marketCap: '45.2B',
-    totalRevenue: '12.8B',
-    revenueGrowth: '8.2%',
-    profitGrowth: '12.5%',
-    dividendRate: 2.40,
-    dividendYield: '1.9%',
-    lastDividendDate: '2023-03-15',
-    fiveYearAvgDividendYield: '2.1%',
-    currency: 'USD'
-  },
-  {
-    id: 'IP002',
-    naics: '523910',
-    uniqueId: 'INV-123789',
-    companyName: 'InvestPro',
-    domain: 'investpro.com',
-    industry: 'Investment',
-    sector: 'Financial Services',
-    fullTimeEmployees: 3200,
-    investorWebsite: 'ir.investpro.com',
-    exchange: 'NASDAQ',
-    address: '456 Financial Ave',
-    city: 'Boston',
-    state: 'MA',
-    country: 'USA',
-    contact: 'ir@investpro.com',
-    dateTime: '2023-05-08 10:15',
-    currentPrice: 89.50,
-    marketCap: '18.7B',
-    totalRevenue: '5.4B',
-    revenueGrowth: '6.7%',
-    profitGrowth: '9.3%',
-    dividendRate: 1.60,
-    dividendYield: '1.8%',
-    lastDividendDate: '2023-03-10',
-    fiveYearAvgDividendYield: '1.9%',
-    currency: 'USD'
-  },
-  {
-    id: 'WB003',
-    naics: '523930',
-    uniqueId: 'WB-456123',
-    companyName: 'WealthBuilder',
-    domain: 'wealthbuilder.com',
-    industry: 'Financial Planning',
-    sector: 'Financial Services',
-    fullTimeEmployees: 1200,
-    investorWebsite: 'investors.wealthbuilder.com',
-    exchange: 'NYSE',
-    address: '789 Capital Blvd',
-    city: 'San Francisco',
-    state: 'CA',
-    country: 'USA',
-    contact: 'contact@wealthbuilder.com',
-    dateTime: '2023-05-02 16:45',
-    currentPrice: 65.25,
-    marketCap: '7.8B',
-    totalRevenue: '2.1B',
-    revenueGrowth: '15.3%',
-    profitGrowth: '18.7%',
-    dividendRate: 0.90,
-    dividendYield: '1.4%',
-    lastDividendDate: '2023-02-28',
-    fiveYearAvgDividendYield: '1.2%',
-    currency: 'USD'
-  },
-  {
-    id: 'GS004',
-    naics: '522110',
-    uniqueId: 'GS-112233',
-    companyName: 'GlobalSavings',
-    domain: 'globalsavings.com',
-    industry: 'Banking',
-    sector: 'Financial Services',
-    fullTimeEmployees: 6000,
-    investorWebsite: 'ir.globalsavings.com',
-    exchange: 'LSE',
-    address: '10 Downing Street',
-    city: 'London',
-    state: 'England',
-    country: 'UK',
-    contact: 'investor@globalsavings.com',
-    dateTime: '2023-05-10 09:00',
-    currentPrice: 210.30,
-    marketCap: '60.5B',
-    totalRevenue: '15.0B',
-    revenueGrowth: '7.5%',
-    profitGrowth: '11.0%',
-    dividendRate: 3.10,
-    dividendYield: '1.5%',
-    lastDividendDate: '2023-03-20',
-    fiveYearAvgDividendYield: '1.6%',
-    currency: 'GBP'
-  }
-];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('http://localhost:5000/api/financial');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        // The API returns a limited set of fields, we map them here.
+        // Other fields will be empty or have placeholders.
+        const mappedData = data.map(item => ({
+          ...item, // includes companyName, domain, industry, fullTimeEmployees, etc.
+
+          sector: 'N/A',
+          investorWebsite: 'N/A',
+          state: 'N/A',
+          contact: 'N/A',
+          dateTime: 'N/A',
+          currentPrice: 'N/A',
+          revenueGrowth: 'N/A',
+          profitGrowth: 'N/A',
+          dividendRate: 'N/A',
+          dividendYield: 'N/A',
+          lastDividendDate: 'N/A',
+          fiveYearAvgDividendYield: 'N/A',
+          currency: 'N/A'
+        }));
+        setTableData(mappedData);
+      } catch (e) {
+        setError(e.message);
+        console.error("Failed to fetch Financial data:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
 
   const filteredData = tableData.filter(row => {
@@ -201,6 +127,14 @@ const Financial = () => {
 
     return matchesSearchTerm && matchesFilters;
   });
+
+  if (loading) {
+    return <div>Loading Financial data...</div>;
+  }
+
+  if (error) {
+    return <div>Error fetching data: {error}</div>;
+  }
 
   return (
     <div className="financial-section-container">
@@ -237,9 +171,7 @@ const Financial = () => {
               <th colSpan="5">Dividend</th>
             </tr>
             <tr>
-              <th>ID</th>
-              <th>NAICS</th>
-              <th>Unique ID</th>
+
               <th>Company Name</th>
               <th>Domain</th>
               <th>Industry</th>
@@ -272,9 +204,7 @@ const Financial = () => {
             {filteredData.map((row, index) => (
               <tr key={index}>
                 {/* About */}
-                <td>{row.id}</td>
-                <td>{row.naics}</td>
-                <td>{row.uniqueId}</td>
+
                 <td>{row.companyName}</td>
                 <td>{row.domain}</td>
                 <td>{row.industry}</td>
